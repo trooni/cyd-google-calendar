@@ -1,0 +1,5 @@
+# Normalize line endings
+* text=auto eol=lf
+
+# Treat generated font tables as generated (collapse in diffs/linguist)
+src/font_ru_*.c linguist-generated=true
