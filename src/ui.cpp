@@ -263,6 +263,13 @@ static void position_now(bool anim, bool force) {
   if (y > g_totalH) y = g_totalH;
   lv_obj_set_y(g_nowLine, y);
   lv_obj_set_y(g_nowLabel, y - 8);
+  // Keep the label's HH:MM in sync with the clock (it would otherwise stay
+  // frozen at the value set when the day was first built).
+  struct tm tmnow;
+  localtime_r(&now, &tmnow);
+  char buf[6];
+  snprintf(buf, sizeof(buf), "%02d:%02d", tmnow.tm_hour, tmnow.tm_min);
+  lv_label_set_text(g_nowLabel, buf);
   lv_obj_move_foreground(g_nowLine);
   lv_obj_move_foreground(g_nowLabel);
   recolor_blocks(now);

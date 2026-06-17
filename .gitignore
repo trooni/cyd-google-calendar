@@ -1,5 +1,6 @@
 # PlatformIO
 .pio/
+compile_commands.json
 .claude/
 
 # Local secrets (copy from include/secrets.h.example)
